@@ -40,7 +40,6 @@ public class MinaProjekt extends javax.swing.JFrame {
             return null;
         }
     }
-        
     private ArrayList<HashMap<String, String>> hamtaProjekt(){
         ArrayList<HashMap<String, String>> projektLista = new ArrayList<>();
         
@@ -49,9 +48,11 @@ public class MinaProjekt extends javax.swing.JFrame {
         if (aid == null){
             return projektLista;
         }
-        String sqlFraga = "SELECT projekt. * FROM projekt "
-            + "join ans_proj ON projekt.pid = ans_proj.pid "
-            + "WHERE ans_proj.aid = " + aid;
+        String sqlFraga = "SELECT projekt.*, partner.namn AS partnernamn FROM projekt "
+    + "join ans_proj ON projekt.pid = ans_proj.pid "
+    + "join projekt_partner ON projekt.pid = projekt_partner.pid "
+    + "join partner ON projekt_partner.partner_pid = partner.pid "
+    + "WHERE ans_proj.aid = " + aid;
         
         try{
             projektLista = idb.fetchRows(sqlFraga);
@@ -59,7 +60,9 @@ public class MinaProjekt extends javax.swing.JFrame {
             System.out.println("Kunde inte hämta projekten: " + e.getMessage());
         }
         return projektLista;
-    } 
+    }
+        
+     
     private void visaProjekt(){
         
         ArrayList<HashMap<String, String>> projektLista = hamtaProjekt();
@@ -77,7 +80,8 @@ public class MinaProjekt extends javax.swing.JFrame {
                 projekt.get("slutdatum"),
                 projekt.get("kostnad"),
                 projekt.get("status"),
-                projekt.get("prioritet")   
+                projekt.get("prioritet"),
+                projekt.get("namn")
             });
         }
         
@@ -96,22 +100,23 @@ public class MinaProjekt extends javax.swing.JFrame {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         tblProjekt = new javax.swing.JTable();
+        btnVisaPartner = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         tblProjekt.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Projektnamn", "Beskrivning", "Startdatum", "Slutdatum", "kostnad", "Status", "prioritet"
+                "Projektnamn", "Beskrivning", "Startdatum", "Slutdatum", "kostnad", "Status", "prioritet", "Partner"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, true, false, true
+                false, false, false, false, true, false, true, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -120,6 +125,9 @@ public class MinaProjekt extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblProjekt);
 
+        btnVisaPartner.setText("Visa Partners");
+        btnVisaPartner.addActionListener(this::btnVisaPartnerActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -127,18 +135,29 @@ public class MinaProjekt extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnVisaPartner)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnVisaPartner)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVisaPartnerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisaPartnerActionPerformed
+        // TODO add your handling code here:
+        new Partnerinfo(idb, ePost).setVisible(true);
+    }//GEN-LAST:event_btnVisaPartnerActionPerformed
 
     /**
      * @param args the command line arguments
@@ -168,6 +187,7 @@ public class MinaProjekt extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVisaPartner;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblProjekt;
     // End of variables declaration//GEN-END:variables

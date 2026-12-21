@@ -3,76 +3,65 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package ngo2026;
+
 import oru.inf.InfDB;
 import oru.inf.InfException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+
+
+
 /**
  *
- * @author axelb
+ * @author martinaberg
  */
-public class Partnerinfo extends javax.swing.JFrame {
+public class Hallbarhetsmal extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Partnerinfo.class.getName());
+    private InfDB idb;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Hallbarhetsmal.class.getName());
 
     /**
-     * Creates new form Partnerinfo
+     * Creates new form Hallbarhetsmal
      */
-    private InfDB idb;
-private String ePost;
-
-public Partnerinfo(InfDB idb, String ePost) {
-    this.idb = idb;
-    this.ePost = ePost;
-    initComponents();
-    visaPartner();
-}
-private String hamtaAid(){
-        String sqlFraga = "SELECT aid FROM anstalld WHERE epost = '" + ePost + "'";
-        try{
-            return idb.fetchSingle(sqlFraga);
-        } catch (InfException e){
-            System.out.println("Kunde inte hämta användarens ID: " + e.getMessage());
-            return null;
-        }
+    public Hallbarhetsmal(InfDB idb) {
+        this.idb = idb;
+        initComponents();
+        
+        visaHallbarhetsmal();
     }
-private ArrayList<HashMap<String, String>> hamtaPartner(){
-        ArrayList<HashMap<String, String>> partnerLista = new ArrayList<>();
+    
+    private ArrayList<HashMap<String, String>> hamtaHallbarhetsmal(){
+        ArrayList<HashMap<String, String>> malLista = new ArrayList<>();
         
-        String aid = hamtaAid();
-        
-        if (aid == null){
-            return partnerLista;
-        }
-        String sqlFraga = "SELECT partner.* FROM partner "
-    + "join projekt_partner ON partner.pid = projekt_partner.partner_pid "
-    + "join ans_proj ON projekt_partner.pid = ans_proj.pid "
-    + "WHERE ans_proj.aid = " + aid;
+        String sqlFraga = "SELECT * FROM hallbarhetsmal"; 
         
         try{
-            partnerLista = idb.fetchRows(sqlFraga);
-        }catch (InfException e) {
-            System.out.println("Kunde inte hämta partners: " + e.getMessage());
+            malLista = idb.fetchRows(sqlFraga);  
+        } catch (InfException e) {
+            System.out.println("Kunde inte hämta hållbarhetsmål: " + e.getMessage());
         }
-        return partnerLista;
-    } 
-private void visaPartner(){
-    ArrayList<HashMap<String, String>> partnerLista = hamtaPartner();
+        return malLista;
+    }
+    
+    private void visaHallbarhetsmal(){
+        ArrayList<HashMap<String, String>> malLista = hamtaHallbarhetsmal();
     javax.swing.table.DefaultTableModel modell =
-            (javax.swing.table.DefaultTableModel) tblPartner.getModel();
+            (javax.swing.table.DefaultTableModel) tblHallbarhetsmal.getModel();
     modell.setRowCount(0);
-    for (HashMap<String, String> partner : partnerLista){
-        modell.addRow(new Object[]{
-            partner.get("namn"),
-            partner.get("kontaktperson"),
-            partner.get("kontaktepost"),
-            partner.get("telefon"),
-            partner.get("adress"),
-            partner.get("branch")
+    
+    for (HashMap<String, String> mal : malLista){
+    modell.addRow(new Object[]{
+        mal.get("hid"),
+        mal.get("namn"),
+        mal.get("malnummer"),
+        mal.get("beskrivning"),
+        mal.get("prioritet"),
         });
     }
 }
+   
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -84,45 +73,46 @@ private void visaPartner(){
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblPartner = new javax.swing.JTable();
+        tblHallbarhetsmal = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        tblPartner.setModel(new javax.swing.table.DefaultTableModel(
+        tblHallbarhetsmal.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Namn", "Kontaktperson", "E-post", "Telefon", "Adress", "branch"
+                "hid", "namn", "malnummer", "beskrivning", "prioritet"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, true, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tblPartner);
+        jScrollPane1.setViewportView(tblHallbarhetsmal);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 25, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         pack();
@@ -150,11 +140,11 @@ private void visaPartner(){
         //</editor-fold>
 
         /* Create and display the form */
-        //java.awt.EventQueue.invokeLater(() -> new Partnerinfo().setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> new Hallbarhetsmal().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblPartner;
+    private javax.swing.JTable tblHallbarhetsmal;
     // End of variables declaration//GEN-END:variables
 }

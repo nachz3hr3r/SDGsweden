@@ -156,7 +156,7 @@ public class MinaProjekt extends javax.swing.JFrame {
 
     private void btnVisaPartnerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisaPartnerActionPerformed
         // TODO add your handling code here:
-        new Partnerinfo(idb, ePost).setVisible(true);
+        new MinaPartners(idb, ePost).setVisible(true);
     }//GEN-LAST:event_btnVisaPartnerActionPerformed
 
     /**

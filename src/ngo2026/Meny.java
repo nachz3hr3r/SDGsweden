@@ -43,6 +43,7 @@ public class Meny extends javax.swing.JFrame {
         btnMinaPartners = new javax.swing.JButton();
         btnHallbarhetsmal = new javax.swing.JButton();
         btnPersonalPaAvdelning = new javax.swing.JButton();
+        btnSokHandlaggare = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -63,14 +64,13 @@ public class Meny extends javax.swing.JFrame {
         btnPersonalPaAvdelning.setText("Personal på avdelning");
         btnPersonalPaAvdelning.addActionListener(this::btnPersonalPaAvdelningActionPerformed);
 
+        btnSokHandlaggare.setText("Sök handläggare");
+        btnSokHandlaggare.addActionListener(this::btnSokHandlaggareActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(187, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -83,8 +83,14 @@ public class Meny extends javax.swing.JFrame {
                                 .addComponent(btnMinaUppgifter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGap(65, 65, 65))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(btnPersonalPaAvdelning)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnSokHandlaggare)
+                            .addComponent(btnPersonalPaAvdelning))
                         .addGap(54, 54, 54))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -99,7 +105,9 @@ public class Meny extends javax.swing.JFrame {
                 .addComponent(btnHallbarhetsmal)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnPersonalPaAvdelning)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 69, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnSokHandlaggare)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
                 .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -140,6 +148,11 @@ public class Meny extends javax.swing.JFrame {
      new PersonalPaAvdelning(idb, inloggadAnvandare).setVisible(true);   
 // TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalPaAvdelningActionPerformed
+
+    private void btnSokHandlaggareActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSokHandlaggareActionPerformed
+        new SokHandlaggare(idb, inloggadAnvandare).setVisible(true);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnSokHandlaggareActionPerformed
     
      
     
@@ -177,6 +190,7 @@ public class Meny extends javax.swing.JFrame {
     private javax.swing.JButton btnMinaProjekt;
     private javax.swing.JButton btnMinaUppgifter;
     private javax.swing.JButton btnPersonalPaAvdelning;
+    private javax.swing.JButton btnSokHandlaggare;
     private javax.swing.JLabel lblInloggadAnvandare;
     // End of variables declaration//GEN-END:variables
 }

@@ -28,7 +28,6 @@ public class SokHandlaggare extends javax.swing.JFrame {
         this.ePost = ePost;
         
         initComponents();
-        txtSok.putClientProperty("JtextField.placeholderText", "Namn eller e-post...");
         
     }
     private String hamtaAid(){

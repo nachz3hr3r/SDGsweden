@@ -25,6 +25,21 @@ public class Meny extends javax.swing.JFrame {
         this.inloggadAnvandare = inloggadAnvandare;
         initComponents();
         lblInloggadAnvandare.setText(inloggadAnvandare);
+        btnProjektStatistik.setVisible(arProjektchef());
+    }
+    
+    private boolean arProjektchef(){
+        String sqlFraga = "SELECT COUNT(*) FROM projekt "
+                + "JOIN anstalld ON projekt.projektchef = anstalld.aid "
+                + "WHERE anstalld.epost = '" + inloggadAnvandare + "'";
+        
+        try{
+            String antal = idb.fetchSingle(sqlFraga);
+            return antal != null && !antal.equals("0");
+        } catch (InfException e){
+            System.out.println("Kunde inte kontrollera projektchef: " + e.getMessage());
+            return false;
+        }
     }
     
 
@@ -45,6 +60,7 @@ public class Meny extends javax.swing.JFrame {
         btnPersonalPaAvdelning = new javax.swing.JButton();
         btnSokHandlaggare = new javax.swing.JButton();
         btnAktivaProjektDatum = new javax.swing.JButton();
+        btnProjektStatistik = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,6 +87,9 @@ public class Meny extends javax.swing.JFrame {
         btnAktivaProjektDatum.setText("Aktiva projekt inom datumintervall");
         btnAktivaProjektDatum.addActionListener(this::btnAktivaProjektDatumActionPerformed);
 
+        btnProjektStatistik.setText("Projektstatistik");
+        btnProjektStatistik.addActionListener(this::btnProjektStatistikActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -82,7 +101,9 @@ public class Meny extends javax.swing.JFrame {
                     .addComponent(btnPersonalPaAvdelning))
                 .addGap(54, 54, 54))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addGap(35, 35, 35)
+                .addComponent(btnProjektStatistik)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -118,7 +139,9 @@ public class Meny extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSokHandlaggare)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnProjektStatistik))
                 .addContainerGap())
         );
 
@@ -169,6 +192,10 @@ public class Meny extends javax.swing.JFrame {
         
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAktivaProjektDatumActionPerformed
+
+    private void btnProjektStatistikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProjektStatistikActionPerformed
+        new ProjektStatistik(idb, inloggadAnvandare).setVisible(true);
+    }//GEN-LAST:event_btnProjektStatistikActionPerformed
     
      
     
@@ -207,6 +234,7 @@ public class Meny extends javax.swing.JFrame {
     private javax.swing.JButton btnMinaProjekt;
     private javax.swing.JButton btnMinaUppgifter;
     private javax.swing.JButton btnPersonalPaAvdelning;
+    private javax.swing.JButton btnProjektStatistik;
     private javax.swing.JButton btnSokHandlaggare;
     private javax.swing.JLabel lblInloggadAnvandare;
     // End of variables declaration//GEN-END:variables

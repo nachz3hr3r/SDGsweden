@@ -113,7 +113,7 @@ public class AktivaProjektDatum extends javax.swing.JFrame {
              projekt.get("projektnamn"),
              projekt.get("startdatum"),
              projekt.get("slutdatum"),
-             projekt.get("Pågående")
+             projekt.get("Status")
          });
      }
  }

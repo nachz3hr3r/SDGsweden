@@ -27,7 +27,7 @@ public class Meny extends javax.swing.JFrame {
         lblInloggadAnvandare.setText(inloggadAnvandare);
         btnProjektStatistik.setVisible(arProjektchef());
         btnAndraProjekt.setVisible(arProjektchef());
-        btnProjektStatistikLand.setVisible(arProjektchef());
+        btnHanteraPartners.setVisible(arProjektchef());
     }
     
     
@@ -65,7 +65,7 @@ public class Meny extends javax.swing.JFrame {
         btnAktivaProjektDatum = new javax.swing.JButton();
         btnProjektStatistik = new javax.swing.JButton();
         btnAndraProjekt = new javax.swing.JButton();
-        btnProjektStatistikLand = new javax.swing.JButton();
+        btnHanteraPartners = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -98,8 +98,8 @@ public class Meny extends javax.swing.JFrame {
         btnAndraProjekt.setText("Ändra mina projekt");
         btnAndraProjekt.addActionListener(this::btnAndraProjektActionPerformed);
 
-        btnProjektStatistikLand.setText("Projektstatistik Land");
-        btnProjektStatistikLand.addActionListener(this::btnProjektStatistikLandActionPerformed);
+        btnHanteraPartners.setText("Hantera partners");
+        btnHanteraPartners.addActionListener(this::btnHanteraPartnersActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -111,12 +111,22 @@ public class Meny extends javax.swing.JFrame {
                     .addComponent(btnSokHandlaggare)
                     .addComponent(btnPersonalPaAvdelning))
                 .addGap(54, 54, 54))
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnProjektStatistikLand)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnProjektStatistik)
+                                .addGap(27, 27, 27)
+                                .addComponent(btnAndraProjekt)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(btnHanteraPartners)
+                                .addGap(71, 71, 71)))
+                        .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(15, 15, 15))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(btnAktivaProjektDatum)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -126,14 +136,7 @@ public class Meny extends javax.swing.JFrame {
                                 .addComponent(btnMinaPartners, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btnMinaProjekt, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btnMinaUppgifter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(65, 65, 65))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnProjektStatistik)
-                        .addGap(27, 27, 27)
-                        .addComponent(btnAndraProjekt)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15))))
+                        .addGap(65, 65, 65))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -155,14 +158,15 @@ public class Meny extends javax.swing.JFrame {
                 .addComponent(btnPersonalPaAvdelning)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSokHandlaggare)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnProjektStatistikLand)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnProjektStatistik)
-                        .addComponent(btnAndraProjekt)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnProjektStatistik)
+                            .addComponent(btnAndraProjekt))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHanteraPartners)))
                 .addContainerGap())
         );
 
@@ -225,10 +229,10 @@ public class Meny extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAndraProjektActionPerformed
 
-    private void btnProjektStatistikLandActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProjektStatistikLandActionPerformed
+    private void btnHanteraPartnersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHanteraPartnersActionPerformed
+    new HanteraPartners(idb, inloggadAnvandare).setVisible(true);
         // TODO add your handling code here:
-        new ProjektStatistikLand(idb, inloggadAnvandare).setVisible(true);
-    }//GEN-LAST:event_btnProjektStatistikLandActionPerformed
+    }//GEN-LAST:event_btnHanteraPartnersActionPerformed
     
      
     
@@ -264,12 +268,12 @@ public class Meny extends javax.swing.JFrame {
     private javax.swing.JButton btnAktivaProjektDatum;
     private javax.swing.JButton btnAndraProjekt;
     private javax.swing.JButton btnHallbarhetsmal;
+    private javax.swing.JButton btnHanteraPartners;
     private javax.swing.JButton btnMinaPartners;
     private javax.swing.JButton btnMinaProjekt;
     private javax.swing.JButton btnMinaUppgifter;
     private javax.swing.JButton btnPersonalPaAvdelning;
     private javax.swing.JButton btnProjektStatistik;
-    private javax.swing.JButton btnProjektStatistikLand;
     private javax.swing.JButton btnSokHandlaggare;
     private javax.swing.JLabel lblInloggadAnvandare;
     // End of variables declaration//GEN-END:variables
